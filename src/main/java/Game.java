@@ -1,0 +1,31 @@
+public class Game {
+    public static void main(String[] agrs){
+        // initialize some chambers
+        Chamber[] chambers = new Chamber[]{
+                new Chamber(),
+                new Chamber(new Axe()),
+                new Chamber(new Shield()),
+                new Chamber(),
+                new Chamber()
+        };
+
+        // connect the chambers with doors
+        Door.connect(chambers[0], chamabers[1]);
+        Door.connect(chambers[1], chamabers[2],
+                new Monster("Goblin",1,0,3));
+        Door.connect(chambers[2], chamabers[3],
+                new Monster("Spider",3,0,5));
+        Door.connect(chambers[3], chamabers[4]);
+
+        Character player = new Wizard("Gandalf");
+
+        // initialize the dungeon with the player, entry chamber,
+        // and goal chamber
+        Dungeon d = new Dungeon(player, chambers[0], chambers[4]);
+
+        TextUI ui = new TextUI();
+
+        ui.play(d);
+    }
+
+}
