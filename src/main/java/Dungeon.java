@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -15,6 +16,7 @@ public class Dungeon {
     private Character player;
     private Chamber initChamber;
     private Chamber finalChamber;
+    private Chamber currChamber;
 
     /**
      * Constructs Dungeon object with provided player,
@@ -37,7 +39,10 @@ public class Dungeon {
      * @return the current chamber
      */
     public Chamber getCurrentChamber(){
-        return null;
+        if(currChamber == null){
+            currChamber = initChamber;
+        }
+        return currChamber;
     }
 
     /**
@@ -47,7 +52,28 @@ public class Dungeon {
      * @return the actions of the chamber
      */
     public List<Action> getActions(){
-        return null;
+        List<Action> actions = new ArrayList<>();
+
+        Chamber current = getCurrentChamber();
+
+        // Add Move actions
+        for (int i = 0; i < current.getDoors().size(); i++) {
+            actions.add(new Move(this, i));
+        }
+
+        // Add Fight actions if there's a monster
+        for (int i = 0; i < current.getDoors().size(); i++) {
+            if (current.getDoors().get(i).getMosnter() != null) {
+                actions.add(new Fight(this, i));
+            }
+        }
+
+        // Add Pick actions
+        for (int i = 0; i < current.getItems().size(); i++) {
+            actions.add(new Pick(this, i));
+        }
+
+        return actions;
     }
 
     /**

@@ -67,4 +67,14 @@ public class Door {
         from.addDoor(door);
         to.addDoor(door);
     }
+
+    /**
+     * Returns the monster of the door, if applicable,
+     * otherwise it is null
+     *
+     * @return the monster of the door
+     */
+    public Monster getMonster(){
+        return monster;
+    }
 }
