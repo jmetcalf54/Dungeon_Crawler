@@ -16,7 +16,7 @@ public class Ranger extends Character {
      * @param name is name of character
      */
     public Ranger(String name){
-        super(name, 3, 3, 6);
+        super(name, 4, 3, 8);
     }
 
 }

@@ -16,7 +16,7 @@ public class Warrior extends Character {
      * @param name is name of character
      */
     public Warrior(String name){
-        super(name, 5, 2, 6);
+        super(name, 5, 2, 9);
     }
 
 }

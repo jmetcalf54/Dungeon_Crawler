@@ -5,8 +5,8 @@
  */
 
 /**
- * Creates character dungeon class
- * to make instance of the dungeon
+ * Creates character chamber class
+ * to make instance of chambers
  */
 
 public class Chamber {
