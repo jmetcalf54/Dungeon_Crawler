@@ -8,7 +8,7 @@
  * Creates monster to guard doors
  */
 
-public class Monster {
+public class Monster extends Character {
     private String type;
     private int strength;
     private int craft;
@@ -23,46 +23,7 @@ public class Monster {
      * @param hp is monster's given health
      */
     public Monster(String type, int strength, int craft, int hp){
-        this.type = type;
-        this.strength = strength;
-        this.craft = craft;
-        this.hp = hp;
+        super(type,strength,craft,hp);
     }
 
-    /**
-     * Returns the strength of the monster
-     *
-     * @return strength level of monster
-     */
-    public int getStrength(){
-        return strength;
-    }
-
-    /**
-     * Returns the craft of the monster
-     *
-     * @return the craft level of monster
-     */
-    public int getCraft(){
-        return craft;
-    }
-
-    /**
-     * Returns the hp of the monster
-     *
-     * @return the hp of monster
-     */
-    public int getHealth(){
-        return hp;
-    }
-
-    /**
-     * Sets the HP of the monster if taken damage
-     *
-     * @param newHP new health points after
-     *              successful attack
-     */
-    public void setHealth(int newHP){
-        hp = newHP;
-    }
 }
