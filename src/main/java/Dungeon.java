@@ -28,5 +28,9 @@ public class Dungeon {
         this.finalChamber = finalChamber;
     }
 
+    public Chamber getCurrentChamber(){
+        return null;
+    }
+
 
 }

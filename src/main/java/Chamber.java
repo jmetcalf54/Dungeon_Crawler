@@ -4,6 +4,10 @@
  * For SE350 601 - Spring 2025
  */
 
+import java.util.ArrayList;
+import java.util.List;
+
+
 /**
  * Creates character chamber class
  * to make instance of chambers
@@ -11,6 +15,7 @@
 
 public class Chamber {
     private Item setItem;
+    private List<Door> doors = new ArrayList<>();
 
     /**
      * Basic constructor
@@ -24,6 +29,24 @@ public class Chamber {
      */
     public Chamber(Item item){
         this.setItem = item;
+    }
+
+    /**
+     * Adds door to chamber
+     *
+     * @param door
+     */
+    public void addDoor(Door door) {
+        doors.add(door);
+    }
+
+    /**
+     * Returns list of doors
+     *
+     * @return the list of doors
+     */
+    public List<Door> getDoors() {
+        return doors;
     }
 
 

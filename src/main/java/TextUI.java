@@ -2,6 +2,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.*;
+import java.util.List;
 
 /**
  * Assignment 2
@@ -23,7 +24,7 @@ public class TextUI {
     private void print(Dungeon d){
         Chamber r = d.getCurrentChamber();
         StringBuilder s = new StringBuilder();
-        s.append("You are in a chamber with" + r.getDoors.size()
+        s.append("You are in a chamber with" + r.getDoors().size()
                 + "doors\n");
         s.append("There are " + r.getItems().size() +
                 "items in the chamber\n");
