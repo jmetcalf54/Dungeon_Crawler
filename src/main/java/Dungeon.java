@@ -1,3 +1,5 @@
+import java.util.List;
+
 /**
  * Assignment 2
  * Written by: Joseph Metcalf 2103896
@@ -28,8 +30,36 @@ public class Dungeon {
         this.finalChamber = finalChamber;
     }
 
+    /**
+     * Returns the current chamber that
+     * the player is in.
+     *
+     * @return the current chamber
+     */
     public Chamber getCurrentChamber(){
         return null;
+    }
+
+    /**
+     * Returns the possible actions
+     * that the player can do
+     *
+     * @return the actions of the chamber
+     */
+    public List<Action> getActions(){
+        return null;
+    }
+
+    /**
+     * Returns if the game is complete
+     *
+     * @return if the game is finished
+     */
+    public boolean isFinished(){
+        if (this.getCurrentChamber() == finalChamber){
+            return true;
+        }
+        return false;
     }
 
 
