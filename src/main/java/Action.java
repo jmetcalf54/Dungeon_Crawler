@@ -5,10 +5,18 @@
  */
 
 /**
- * Creates Action class as superclass
+ * Creates abstract Action class as superclass
  * for other classes(Action classes)
  */
 
-class Action {
-    public Action(){}
+public abstract class Action {
+    protected Dungeon dungeon;
+
+    public Action(Dungeon dungeon){
+        this.dungeon = dungeon;
+    }
+
+    public abstract void execute();
+
+
 }
