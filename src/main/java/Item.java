@@ -24,4 +24,22 @@ abstract class Item {
         this.strength = strength;
         this.craft = craft;
     }
+
+    /**
+     * Returns the strength of the item
+     *
+     * @return strength level of item
+     */
+    public int getStrength() {
+        return strength;
+    }
+
+    /**
+     * Returns the craft of the item
+     *
+     * @return craft level of item
+     */
+    public int getCraft() {
+        return craft;
+    }
 }

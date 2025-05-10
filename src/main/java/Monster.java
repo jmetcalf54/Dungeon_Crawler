@@ -29,15 +29,40 @@ public class Monster {
         this.hp = hp;
     }
 
+    /**
+     * Returns the strength of the monster
+     *
+     * @return strength level of monster
+     */
     public int getStrength(){
         return strength;
     }
 
+    /**
+     * Returns the craft of the monster
+     *
+     * @return the craft level of monster
+     */
     public int getCraft(){
         return craft;
     }
 
+    /**
+     * Returns the hp of the monster
+     *
+     * @return the hp of monster
+     */
     public int getHealth(){
         return hp;
+    }
+
+    /**
+     * Sets the HP of the monster if taken damage
+     *
+     * @param newHP new health points after
+     *              successful attack
+     */
+    public void setHealth(int newHP){
+        hp = newHP;
     }
 }

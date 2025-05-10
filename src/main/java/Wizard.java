@@ -16,7 +16,7 @@ public class Wizard extends Character {
      * @param name is name of character
      */
     public Wizard(String name){
-        super(name, 2, 5, 6);
+        super(name, 3, 5, 6);
     }
 
 }

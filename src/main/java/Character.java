@@ -30,4 +30,41 @@ abstract class Character {
         this.craft = craft;
         this.hp = hp;
     }
+
+    /**
+     * Returns the strength of the character
+     *
+     * @return strength level of character
+     */
+    public int getStrength(){
+        return strength;
+    }
+
+    /**
+     * Returns the craft of the character
+     *
+     * @return the craft level of character
+     */
+    public int getCraft(){
+        return craft;
+    }
+
+    /**
+     * Returns the hp of the character
+     *
+     * @return the hp of character
+     */
+    public int getHealth(){
+        return hp;
+    }
+
+    /**
+     * Sets the HP of the character if taken damage
+     *
+     * @param newHP new health points after
+     *              failed defense
+     */
+    public void setHealth(int newHP){
+        hp = newHP;
+    }
 }
