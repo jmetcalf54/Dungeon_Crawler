@@ -27,7 +27,7 @@ public class TextUI {
                 + "doors\n");
         s.append("There are " + r.getItems().size() +
                 "items in the chamber\n");
-        // TODO: print for each door which mosnter is there,
+        // TODO: print for each door which monster is there,
         // how strong it is, how skilled in craft,
         // and how healthy
         System.out.println(s.toString());
