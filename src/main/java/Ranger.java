@@ -10,6 +10,11 @@
 
 public class Ranger extends Character {
 
+    /**
+     * Constructs Character object with provided stats.
+     *
+     * @param name is name of character
+     */
     public Ranger(String name){
         super(name, 3, 3, 6);
     }

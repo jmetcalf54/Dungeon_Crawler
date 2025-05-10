@@ -10,6 +10,11 @@
 
 public class Warrior extends Character {
 
+    /**
+     * Constructs Character object with provided stats.
+     *
+     * @param name is name of character
+     */
     public Warrior(String name){
         super(name, 5, 2, 6);
     }

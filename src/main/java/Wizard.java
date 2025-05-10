@@ -10,6 +10,11 @@
 
 public class Wizard extends Character {
 
+    /**
+     * Constructs Character object with provided stats.
+     *
+     * @param name is name of character
+     */
     public Wizard(String name){
         super(name, 2, 5, 6);
     }

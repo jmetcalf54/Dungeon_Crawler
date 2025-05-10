@@ -16,7 +16,7 @@ abstract class Character {
     protected int hp;
 
     /**
-     * Constructs a matrix with the given number of rows and columns.
+     * Constructs Character object with provided stats.
      *
      * @param name is name of character
      * @param strength is preset character type's strength
