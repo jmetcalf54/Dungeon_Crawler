@@ -11,9 +11,9 @@
 public class Fight extends Action {
 
     /**
-     * Constructs Character object with provided stats.
+     * Provides option to fight monster if there is one.
      *
-     * @param dungeon makes sure action is added to specifially dungeon
+     * @param dungeon makes sure action is added to specifically dungeon
      */
     public Fight(Dungeon dungeon){
         super(dungeon);
