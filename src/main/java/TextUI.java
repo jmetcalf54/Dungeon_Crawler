@@ -3,6 +3,12 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.*;
 
+/**
+ * Assignment 2
+ * Written by: Joseph Metcalf 2103896
+ * For SE350 601 - Spring 2025
+ */
+
 
 public class TextUI {
     public void play(Dungeon d){
