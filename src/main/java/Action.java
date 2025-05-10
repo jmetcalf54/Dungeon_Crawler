@@ -18,5 +18,7 @@ public abstract class Action {
 
     public abstract void execute();
 
+    @Override
+    public abstract String toString();
 
 }
