@@ -14,8 +14,8 @@ import java.util.List;
  */
 
 public class Chamber {
-    private Item setItem;
     private List<Door> doors = new ArrayList<>();
+    private List<Item> items = new ArrayList<>();
 
     /**
      * Basic constructor
@@ -28,7 +28,7 @@ public class Chamber {
      * @param item creates a Chamber with an item
      */
     public Chamber(Item item){
-        this.setItem = item;
+        items.add(item);
     }
 
     /**
@@ -47,6 +47,15 @@ public class Chamber {
      */
     public List<Door> getDoors() {
         return doors;
+    }
+
+    /**
+     * Returns item if it has one.
+     *
+     * @return item if it has one
+     */
+    public List<Item> getItems() {
+        return items;
     }
 
 
