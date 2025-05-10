@@ -10,17 +10,61 @@
  */
 
 public class Door {
+    private Chamber from;
+    private Chamber to;
+    private Monster monster;
+
     /**
-     * Basic constructor
+     * Constructs Door that doesn't have monster guarding.
+     *
+     * @param from is which chamber the door led from
+     * @param to is where the door leads
      */
-    public Door(){}
-
-    public static void connect(Chamber chamber1, Chamber chamber2){
-
+    public Door(Chamber from, Chamber to) {
+        this.from = from;
+        this.to = to;
     }
 
-    public static void connect(Chamber chamber1, Chamber chamber2, Monster monster){
-
+    /**
+     * Constructs Door that has monster guarding.
+     *
+     * @param from is which chamber the door led from
+     * @param to is where the door leads
+     * @param monster is added if there is a
+     *                monster guarding door
+     */
+    public Door(Chamber from, Chamber to, Monster monster) {
+        this(from, to);
+        this.monster = monster;
     }
 
+    /**
+     * Static method helper that
+     * constructs Door that doesn't have monster guarding.
+     * Also adds door to Chambers provided
+     *
+     * @param from is which chamber the door led from
+     * @param to is where the door leads
+     */
+    public static void connect(Chamber from, Chamber to) {
+        Door door = new Door(from, to);
+        from.addDoor(door);
+        to.addDoor(door);
+    }
+
+    /**
+     * Static method helper that
+     * constructs Door that has monster guarding.
+     * Also adds door to Chambers provided
+     *
+     * @param from is which chamber the door led from
+     * @param to is where the door leads
+     * @param monster is added if there is a
+     *                monster guarding door
+     */
+    public static void connect(Chamber from, Chamber to, Monster monster) {
+        Door door = new Door(from, to, monster);
+        from.addDoor(door);
+        to.addDoor(door);
+    }
 }
