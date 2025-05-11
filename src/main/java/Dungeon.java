@@ -101,8 +101,26 @@ public class Dungeon {
         System.out.println("Monster has been defeated");
         door.setMonster(null);
         return;
-
     }
+
+    /**
+     * Allows the player to move
+     *
+     * @param index is used to make sure player
+     *              moves to correct door
+     */
+    public void moveToChamber(int index){
+        Chamber current = getCurrentChamber();
+        List<Door> availableDoors = current.getDoors();
+
+        System.out.println("Avaiable doors to go to: ");
+        for(int i = 0; i < availableDoors.size(); i++){
+            if (availableDoors.get(i).getMonster() == null) {
+                System.out.println("Door " + i);
+            }
+        }
+    }
+
 
     /**
      * Returns the possible actions
