@@ -46,6 +46,16 @@ public class Dungeon {
     }
 
     /**
+     * Sets the current chamber
+     * that the player is in
+     *
+     * @return changes the current chamber
+     */
+    public void setCurrentChamber(Chamber currChamber){
+        this.currChamber = currChamber;
+    }
+
+    /**
      * Returns the possible actions
      * that the player can do
      *
