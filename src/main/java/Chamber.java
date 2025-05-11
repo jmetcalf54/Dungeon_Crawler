@@ -34,10 +34,31 @@ public class Chamber {
     /**
      * Adds door to chamber
      *
-     * @param door
+     * @param door is to set door to be
+     *             added to chamber
      */
     public void addDoor(Door door) {
         doors.add(door);
+    }
+
+    /**
+     * Adds door to chamber
+     *
+     * @param item is to add more items
+     *             to Chamber than what is initially set
+     */
+    public void addItem(Item item) {
+        items.add(item);
+    }
+
+    /**
+     * Adds door to chamber
+     *
+     * @param item is to remove the item
+     *             that is picked up by the player
+     */
+    public void removeItem(int item) {
+        items.remove(item);
     }
 
     /**

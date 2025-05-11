@@ -56,6 +56,27 @@ public class Dungeon {
     }
 
     /**
+     * Allows user to pick up item
+     *
+     * @param itemIndex is the index of the item
+     *                  in the list of items for
+     *                  the chamber
+     */
+
+    public void pickItem(int itemIndex){
+        List<Item> items = getCurrentChamber().getItems();
+
+        if (itemIndex < 0 || itemIndex>= items.size()){
+            System.out.println("Int given is not within range");
+            return;
+        }
+        Item item = items.get(itemIndex);
+        if(player.addItem(item)){
+            currChamber.removeItem(itemIndex);
+        }
+    }
+
+    /**
      * Returns the possible actions
      * that the player can do
      *
