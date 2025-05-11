@@ -21,7 +21,7 @@ public class Pick extends Action {
      */
     public Pick(Dungeon dungeon, int itemIndex){
         super(dungeon);
-        this.ItemIndex = itemIndex;
+        this.itemIndex = itemIndex;
     }
 
     @Override

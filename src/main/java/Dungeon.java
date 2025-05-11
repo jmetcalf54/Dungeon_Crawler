@@ -56,7 +56,7 @@ public class Dungeon {
     }
 
     /**
-     * Allows user to pick up item
+     * Allows player to pick up item
      *
      * @param itemIndex is the index of the item
      *                  in the list of items for
@@ -74,6 +74,19 @@ public class Dungeon {
         if(player.addItem(item)){
             currChamber.removeItem(itemIndex);
         }
+    }
+
+    /**
+     * Allows player to fight
+     *
+     * @param doorIndex pulls the monster
+     *                  from the door
+     */
+    public void fighting(int doorIndex){
+         Door door = getCurrentChamber().getDoors().get(doorIndex);
+         Monster monster = door.getMonster();
+
+
     }
 
     /**
