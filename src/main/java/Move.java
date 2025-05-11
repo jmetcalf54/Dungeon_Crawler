@@ -27,12 +27,17 @@ public class Move extends Action {
 
     @Override
     public void execute(){
-
+        dungeon.moveToChamber(doorIndex);
     }
 
+    /**
+     * Provides code that action has been executed
+     *
+     * @return string that your are moving forward
+     */
     @Override
     public String toString(){
-        return "Hello";
+        return "Move through door" + doorIndex;
     };
 
 }
