@@ -9,6 +9,7 @@
  */
 
 public class Pick extends Action {
+    private int itemIndex;
 
     /**
      * Provides opportunity to pick up item if
@@ -16,18 +17,19 @@ public class Pick extends Action {
      *
      * @param dungeon makes sure action is added to specifically dungeon
      */
-    public Pick(Dungeon dungeon){
+    public Pick(Dungeon dungeon, int itemIndex){
         super(dungeon);
+        this.ItemIndex = itemIndex;
     }
 
     @Override
     public void execute(){
-
+        dungeon.pickItem(itemIndex);
     }
 
     @Override
     public String toString(){
-        return "Hello";
+        return "Pick up item" + itemIndex;
     };
 
 }
