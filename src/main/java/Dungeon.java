@@ -56,19 +56,16 @@ public class Dungeon {
 
         Chamber current = getCurrentChamber();
 
-        // Add Move actions
         for (int i = 0; i < current.getDoors().size(); i++) {
             actions.add(new Move(this, i));
         }
 
-        // Add Fight actions if there's a monster
         for (int i = 0; i < current.getDoors().size(); i++) {
-            if (current.getDoors().get(i).getMosnter() != null) {
+            if (current.getDoors().get(i).getMonster() != null) {
                 actions.add(new Fight(this, i));
             }
         }
 
-        // Add Pick actions
         for (int i = 0; i < current.getItems().size(); i++) {
             actions.add(new Pick(this, i));
         }

@@ -23,6 +23,7 @@ public class Door {
     public Door(Chamber from, Chamber to) {
         this.from = from;
         this.to = to;
+        this.monster = null;
     }
 
     /**
