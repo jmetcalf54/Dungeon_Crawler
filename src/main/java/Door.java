@@ -78,4 +78,16 @@ public class Door {
     public Monster getMonster(){
         return monster;
     }
+
+    /**
+     * Helps to set up if new monster is added
+     * or, more importantly, helps to get rid
+     * of monsters by setting it null
+     *
+     * @param newMonster is used to set the monster
+     *                   if one is added or taken away
+     */
+    public void setMonster(Monster newMonster){
+        monster = newMonster;
+    }
 }

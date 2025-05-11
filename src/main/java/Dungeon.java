@@ -86,6 +86,21 @@ public class Dungeon {
          Door door = getCurrentChamber().getDoors().get(doorIndex);
          Monster monster = door.getMonster();
 
+         if(monster == null){
+             System.out.println("There is not monster here");
+             return;
+         }
+
+         if(monster.getStrength() == 0){
+            int monsterCraft = monster.getCraft();
+            System.out.println("Monster has been defeated");
+            door.setMonster(null);
+            return;
+        }
+        int monsterStrength = monster.getStrength();
+        System.out.println("Monster has been defeated");
+        door.setMonster(null);
+        return;
 
     }
 
