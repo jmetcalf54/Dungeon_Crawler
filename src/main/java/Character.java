@@ -31,6 +31,16 @@ abstract class Character {
         this.hp = hp;
     }
 
+
+    /**
+     * Returns the name of the character or monster
+     *
+     * @return name of character(or monster) is given back
+     */
+    public String getName(){
+        return name;
+    }
+
     /**
      * Returns the strength of the character
      *
