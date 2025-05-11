@@ -80,6 +80,26 @@ public class Door {
     }
 
     /**
+     * Returns the where the door leads to
+     *
+     * @return the chamber the door leads to
+     */
+    public Chamber getToDoor(){
+        return to;
+    }
+
+    /**
+     * Returns the where the door leads from,
+     * helps  to go backwards from current location,
+     * if requested
+     *
+     * @return the chamber the door leads from
+     */
+    public Chamber getFromDoor(){
+        return from;
+    }
+
+    /**
      * Helps to set up if new monster is added
      * or, more importantly, helps to get rid
      * of monsters by setting it null
