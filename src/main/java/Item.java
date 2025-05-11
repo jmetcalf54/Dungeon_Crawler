@@ -10,19 +10,32 @@
  */
 
 abstract class Item {
+    protected String nameOfItem;
     protected int strength;
     protected int craft;
 
     /**
      * Constructs Item object with provided stats.
      *
+     * @param nameOfItem makes sure the item is named so that it can
+     *                   be picked up
      * @param strength creates how much strength added to character
      * @param craft creates how much craft added to character
      */
 
-    public Item(int strength, int craft){
+    public Item(String nameOfItem, int strength, int craft){
+        this.nameOfItem = nameOfItem;
         this.strength = strength;
         this.craft = craft;
+    }
+
+    /**
+     * Returns the name of the item
+     *
+     * @return strength level of item
+     */
+    public String getNameOfItem() {
+        return nameOfItem;
     }
 
     /**

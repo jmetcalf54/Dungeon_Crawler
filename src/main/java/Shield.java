@@ -9,6 +9,7 @@
  */
 
 class Shield extends Item {
+    private String nameOfItem;
     private int strength;
     private int craft;
 
@@ -17,6 +18,6 @@ class Shield extends Item {
      */
 
     public Shield(){
-        super(1,0);
+        super("Shield",1,0);
     }
 }

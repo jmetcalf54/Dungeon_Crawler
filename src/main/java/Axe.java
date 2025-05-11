@@ -9,6 +9,7 @@
  */
 
 class Axe extends Item {
+    private String nameOfItem;
     private int strength;
     private int craft;
 
@@ -17,6 +18,6 @@ class Axe extends Item {
      */
 
     public Axe(){
-        super(2,0);
+        super("Axe",2,0);
     }
 }

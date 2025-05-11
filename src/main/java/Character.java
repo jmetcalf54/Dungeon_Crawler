@@ -1,3 +1,6 @@
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * Assignment 2
  * Written by: Joseph Metcalf 2103896
@@ -14,6 +17,8 @@ abstract class Character {
     protected int strength;
     protected int craft;
     protected int hp;
+    private List<Item> inventory = new ArrayList<>(2);
+
 
     /**
      * Constructs Character object with provided stats.
@@ -69,6 +74,15 @@ abstract class Character {
     }
 
     /**
+     * Returns the inventory of the character
+     *
+     * @return the inventory of the character
+     */
+    public List<Item> getInventory(){
+        return inventory;
+    }
+
+    /**
      * Sets the HP of the character if taken damage
      *
      * @param newHP new health points after
@@ -77,4 +91,20 @@ abstract class Character {
     public void setHealth(int newHP){
         hp = newHP;
     }
+
+    /**
+     * Adds item if the player has space in Inventory
+     *
+     * @param item provides what item is being added
+     */
+    public boolean addItem(Item item) {
+        if (inventory.size() >= 2) {
+            System.out.println(name + "'s inventory is full. Cannot pick up " + item.getNameOfItem());
+            return false;
+        }
+        inventory.add(item);
+        System.out.println(name + " picked up: " + item.getNameOfItem());
+        return true;
+    }
+
 }

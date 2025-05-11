@@ -9,6 +9,7 @@
  */
 
 class Bow extends Item {
+    private String nameOfItem;
     private int strength;
     private int craft;
 
@@ -17,6 +18,6 @@ class Bow extends Item {
      */
 
     public Bow(){
-        super(1,1);
+        super("Bow",1,1);
     }
 }
