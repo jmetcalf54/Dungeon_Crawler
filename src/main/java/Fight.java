@@ -9,24 +9,33 @@
  */
 
 public class Fight extends Action {
+    private int doorIndex;
 
     /**
      * Provides option to fight monster if there is one.
      *
      * @param dungeon makes sure action is added to specifically dungeon
+     * @param doorIndex makes sure that the player is fighting the monster
+     *                  at the correct door
      */
-    public Fight(Dungeon dungeon){
+    public Fight(Dungeon dungeon, int doorIndex){
         super(dungeon);
+        this.doorIndex = doorIndex;
     }
 
     @Override
     public void execute(){
-
+        dungeon.fighting(doorIndex);
     }
 
+    /**
+     * Provides code that action has been executed
+     *
+     * @return string that you are fighting the monster
+     */
     @Override
     public String toString(){
-        return "Hello";
+        return "Fighting monster at door " + doorIndex;
     };
 
 }

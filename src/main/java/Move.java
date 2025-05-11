@@ -33,7 +33,7 @@ public class Move extends Action {
     /**
      * Provides code that action has been executed
      *
-     * @return string that your are moving forward
+     * @return string that you are moving forward
      */
     @Override
     public String toString(){

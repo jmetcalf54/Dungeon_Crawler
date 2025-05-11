@@ -16,6 +16,8 @@ public class Pick extends Action {
      * there is one in chamber.
      *
      * @param dungeon makes sure action is added to specifically dungeon
+     * @param itemIndex adds what the index of the item is to make sure
+     *                  correct item is picked up
      */
     public Pick(Dungeon dungeon, int itemIndex){
         super(dungeon);
@@ -27,6 +29,11 @@ public class Pick extends Action {
         dungeon.pickItem(itemIndex);
     }
 
+    /**
+     * Provides code that action has been executed
+     *
+     * @return string that you are picking up the item
+     */
     @Override
     public String toString(){
         return "Pick up item" + itemIndex;
