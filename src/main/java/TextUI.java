@@ -62,8 +62,10 @@ public class TextUI {
         try{
             int command = Integer.parseInt(reader.readLine());
             return actions.get(command);
-        }catch (IOException e){
+        }catch (IOException | NumberFormatException e){
             return new PrintError(d, e);
+        }catch (IndexOutOfBoundsException e) {
+            return new PrintError(d, new IOException("Invalid menu index: " + e.getMessage()));
         }
     }
 }

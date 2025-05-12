@@ -14,7 +14,7 @@ import java.io.IOException;
  */
 
 public class PrintError extends Action {
-    private IOException error;
+    private Exception error;
 
     /**
      * Constructs Character object with provided stats.
@@ -22,7 +22,7 @@ public class PrintError extends Action {
      * @param dungeon is name of the dungeon
      * @param e is the error that is presented
      */
-    public PrintError(Dungeon dungeon, IOException e) {
+    public PrintError(Dungeon dungeon, Exception e) {
         super(dungeon);
         this.error = e;
     }

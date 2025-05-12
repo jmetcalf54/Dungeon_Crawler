@@ -132,18 +132,33 @@ public class Dungeon {
             }
         }
 
-        BufferedReader reader = new BufferedReader(
-                new InputStreamReader(System.in));
-        try{
-            int command = Integer.parseInt(reader.readLine());
+        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
+        try {
+            String input = reader.readLine();
+
+            if (input == null || input.trim().isEmpty()) {
+                System.out.println("You must enter a number.");
+                return;
+            }
+
+            int command;
+            try {
+                command = Integer.parseInt(input.trim());
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input. Please enter a valid number.");
+                return;
+            }
+
             if (!availableIndices.contains(command)) {
                 System.out.println("That door is not available (possibly guarded).");
                 return;
             }
+
             setCurrentChamber(availableDoors.get(command).getToDoor());
-        }catch (IOException e){
+        } catch (IOException e) {
             System.out.println(new PrintError(this, e));
         }
+
     }
 
 
