@@ -115,12 +115,23 @@ public class Dungeon {
         List<Integer> availableIndices = new ArrayList<>();
         System.out.println("Avaiable doors to go to: ");
 
-        for(int i = 0; i < availableDoors.size(); i++){
-            if (availableDoors.get(i).getMonster() == null) {
-                availableIndices.add(i);
-                System.out.println("Door " + i);
+        if(currChamber != initChamber) {
+            System.out.println("Previous Chamber door: 0");
+            for(int i = 0; i < availableDoors.size(); i++){
+                if (availableDoors.get(i).getMonster() == null) {
+                    availableIndices.add(i);
+                    System.out.println("Door: " + (i+1));
+                }
+            }
+        }else {
+            for (int i = 0; i < availableDoors.size(); i++) {
+                if (availableDoors.get(i).getMonster() == null) {
+                    availableIndices.add(i);
+                    System.out.println("Door: " + (i));
+                }
             }
         }
+
         BufferedReader reader = new BufferedReader(
                 new InputStreamReader(System.in));
         try{
@@ -147,9 +158,7 @@ public class Dungeon {
 
         Chamber current = getCurrentChamber();
 
-        for (int i = 0; i < current.getDoors().size(); i++) {
-            actions.add(new Move(this));
-        }
+        actions.add(new Move(this));
 
         for (int i = 0; i < current.getDoors().size(); i++) {
             if (current.getDoors().get(i).getMonster() != null) {
@@ -170,8 +179,11 @@ public class Dungeon {
      * @return if the game is finished
      */
     public boolean isFinished(){
-        System.out.println("You're a winner!!!");
-        return getCurrentChamber() == finalChamber;
+        if(getCurrentChamber() == finalChamber){
+                System.out.println("You're a winner!!!");
+                return true;
+        }
+        return false;
     }
 
 
