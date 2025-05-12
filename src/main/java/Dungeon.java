@@ -103,6 +103,7 @@ public class Dungeon {
          }
 
          if(monster.getStrength() == 0) {
+             // Used for craft battle
              int monsterCraft = monster.getCraft();
              int playerCraft = player.getCraft();
 
