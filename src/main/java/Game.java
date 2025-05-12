@@ -12,7 +12,7 @@ public class Game {
                 new Chamber(),
                 new Chamber(new Axe()),
                 new Chamber(new Shield()),
-                new Chamber(),
+                new Chamber(new Wand()),
                 new Chamber()
         };
 

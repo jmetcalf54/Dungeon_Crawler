@@ -115,14 +115,15 @@ public class Dungeon {
         List<Door> availableDoors = current.getDoors();
 
         List<Integer> availableIndices = new ArrayList<>();
-        System.out.println("Avaiable doors to go to: ");
+        System.out.println("Available doors to go to: ");
 
         if(currChamber != initChamber) {
+            System.out.println("IF YOU WOULD LIKE TO EXIT THIS MENU, PRESS ENTER");
             System.out.println("Previous Chamber door: -1");
-            for(int i = 0; i < availableDoors.size(); i++){
+            for(int i = 1; i < availableDoors.size(); i++){
                 if (availableDoors.get(i).getMonster() == null) {
                     availableIndices.add(i);
-                    System.out.println("Door: " + (i+1));
+                    System.out.println("Door: " + i);
                 }
             }
             System.out.println("To go back, type '-1'");
