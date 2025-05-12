@@ -9,7 +9,7 @@
  */
 
 public class Pick extends Action {
-    private int itemIndex;
+    private final int itemIndex;
 
     /**
      * Provides opportunity to pick up item if
@@ -37,6 +37,6 @@ public class Pick extends Action {
     @Override
     public String toString(){
         return "Pick up item " + itemIndex;
-    };
+    }
 
 }

@@ -43,7 +43,7 @@ public class TextUI {
             }
         }
 
-        System.out.println(s.toString());
+        System.out.println(s);
     }
     /** Asks the user for an action*/
     private Action ask(Dungeon d){
@@ -54,7 +54,7 @@ public class TextUI {
             Action a = actions.get(i);
             s.append("\t" + i + ": " + a.toString() + "\n");
         }
-        System.out.println(s.toString());
+        System.out.println(s);
 
         // ask for action
         BufferedReader reader = new BufferedReader(

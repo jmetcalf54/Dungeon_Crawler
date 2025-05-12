@@ -1,10 +1,10 @@
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Assignment 2
- * Written by: Joseph Metcalf 2103896
- * For SE350 601 - Spring 2025
+/*
+  Assignment 2
+  Written by: Joseph Metcalf 2103896
+  For SE350 601 - Spring 2025
  */
 
 /**
@@ -12,7 +12,7 @@ import java.util.List;
  * to create other types
  */
 
-abstract class Character {
+public abstract class Character {
     protected String name;
     protected int strength;
     protected int craft;

@@ -9,7 +9,7 @@
  * to create other types
  */
 
-abstract class Item {
+public abstract class Item {
     protected String nameOfItem;
     protected int strength;
     protected int craft;

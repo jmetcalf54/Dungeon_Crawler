@@ -4,10 +4,10 @@ import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Assignment 2
- * Written by: Joseph Metcalf 2103896
- * For SE350 601 - Spring 2025
+/*
+  Assignment 2
+  Written by: Joseph Metcalf 2103896
+  For SE350 601 - Spring 2025
  */
 
 /**
@@ -16,9 +16,9 @@ import java.util.List;
  */
 
 public class Dungeon {
-    private Character player;
-    private Chamber initChamber;
-    private Chamber finalChamber;
+    private final Character player;
+    private final Chamber initChamber;
+    private final Chamber finalChamber;
     private Chamber currChamber;
 
     /**
@@ -103,16 +103,12 @@ public class Dungeon {
         int monsterStrength = monster.getStrength();
         System.out.println("Monster has been defeated");
         door.setMonster(null);
-        return;
     }
 
     /**
      * Allows the player to move
-     *
-     * @param index is used to make sure player
-     *              moves to correct door
      */
-    public void moveToChamber(int index){
+    public void moveToChamber(){
         Chamber current = getCurrentChamber();
         List<Door> availableDoors = current.getDoors();
 
@@ -152,7 +148,7 @@ public class Dungeon {
         Chamber current = getCurrentChamber();
 
         for (int i = 0; i < current.getDoors().size(); i++) {
-            actions.add(new Move(this, i));
+            actions.add(new Move(this));
         }
 
         for (int i = 0; i < current.getDoors().size(); i++) {
@@ -174,6 +170,7 @@ public class Dungeon {
      * @return if the game is finished
      */
     public boolean isFinished(){
+        System.out.println("You're a winner!!!");
         return getCurrentChamber() == finalChamber;
     }
 

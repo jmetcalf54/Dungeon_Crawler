@@ -10,8 +10,8 @@
  */
 
 public class Door {
-    private Chamber from;
-    private Chamber to;
+    private final Chamber from;
+    private final Chamber to;
     private Monster monster;
 
     /**
