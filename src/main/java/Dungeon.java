@@ -4,6 +4,7 @@ import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Stack;
+import java.util.Random;
 
 /*
   Assignment 2
@@ -22,6 +23,7 @@ public class Dungeon {
     private final Chamber finalChamber;
     private Chamber currChamber;
     private Stack<Chamber> chamberHistory = new Stack<>();
+    Random rand = new Random();
 
     /**
      * Constructs Dungeon object with provided player,
@@ -96,15 +98,71 @@ public class Dungeon {
              return;
          }
 
-         if(monster.getStrength() == 0){
-            int monsterCraft = monster.getCraft();
-            System.out.println("Monster has been defeated");
-            door.setMonster(null);
-            return;
-        }
-        int monsterStrength = monster.getStrength();
-        System.out.println("Monster has been defeated");
-        door.setMonster(null);
+         if(monster.getStrength() == 0) {
+             int monsterCraft = monster.getCraft();
+             int playerCraft = player.getCraft();
+
+             while (monster.getHealth() != 0) {
+
+                 int ranCraftMon = rand.nextInt(1, 7);
+                 int ranCraftPlyr = rand.nextInt(1, 7);
+
+                 int totalCraftMonster = monsterCraft + ranCraftMon;
+                 int totalCraftPlayer = playerCraft + ranCraftPlyr;
+
+                 System.out.println("Monster rolls: " + ranCraftMon + " (Total: " + totalCraftMonster + ")");
+                 System.out.println("Player rolls: " + ranCraftPlyr + " (Total: " + totalCraftPlayer + ")");
+
+                 int craftDifference = totalCraftPlayer - totalCraftMonster;
+
+                 if (totalCraftPlayer >= totalCraftMonster) {
+                     System.out.println("Monster has taken " + craftDifference + " damage!");
+                     monster.setHealth(monster.getHealth() - craftDifference);
+                 } else {
+                     System.out.println("Player has taken " + craftDifference + " damage!");
+                     player.setHealth(player.getHealth() - craftDifference);
+                     if (player.getHealth() <= 0) {
+                         System.out.println("You have died. Game over.");
+                         System.exit(0);
+                     }
+                 }
+             }
+             System.out.println("Monster has been defeated");
+             door.setMonster(null);
+             return;
+         }else {
+             // Used for strength battle
+             int monsterStrength = monster.getStrength();
+             int playerStrength = player.getStrength();
+
+             while (monster.getHealth() > 0) {
+                 int ranStrMon = rand.nextInt(1, 7);
+                 int ranStrPlyr = rand.nextInt(1, 7);
+
+                 int totalStrMonster = monsterStrength + ranStrMon;
+                 int totalStrPlayer = playerStrength + ranStrPlyr;
+
+                 System.out.println("Monster rolls: " + ranStrMon + " (Total: " + totalStrMonster + ")");
+                 System.out.println("Player rolls: " + ranStrPlyr + " (Total: " + totalStrPlayer + ")");
+
+                 int strDifference = totalStrPlayer - totalStrMonster;
+
+                 if (totalStrPlayer >= totalStrMonster) {
+                     System.out.println("Monster takes " + strDifference + " damage!");
+                     monster.setHealth(monster.getHealth() - strDifference);
+                 } else {
+                     System.out.println("Player takes " + Math.abs(strDifference) + " damage!");
+                     player.setHealth(player.getHealth() - Math.abs(strDifference));
+                     if (player.getHealth() <= 0) {
+                         System.out.println("You have died. Game over.");
+                         System.exit(0);
+                     }
+                 }
+             }
+
+             System.out.println("Monster has been defeated");
+             door.setMonster(null);
+         }
     }
 
     /**
