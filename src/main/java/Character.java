@@ -93,6 +93,28 @@ public abstract class Character {
     }
 
     /**
+     * Sets the craft of the character when picking up item
+     *
+     * @param newCraft added craft after picking up
+     *                 new item
+     */
+    public void setNewItemCraft(int newCraft){
+        craft = getCraft() + newCraft;
+        System.out.println("New craft set at: " + getCraft());
+    }
+
+    /**
+     * Sets the strength of the character when picking up item
+     *
+     * @param newStrength added strength after picking up
+     *                 new item
+     */
+    public void setNewItemStrength(int newStrength){
+        strength = getStrength() + newStrength;
+        System.out.println("New strength set at: " + getStrength());
+    }
+
+    /**
      * Adds item if the player has space in Inventory
      *
      * @param item provides what item is being added

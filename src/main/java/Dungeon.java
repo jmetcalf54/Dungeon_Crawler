@@ -79,6 +79,10 @@ public class Dungeon {
         }
         Item item = items.get(itemIndex);
         if(player.addItem(item)){
+            int strengthItm = item.getStrength();
+            int craftItm = item.getCraft();
+            player.setNewItemStrength(strengthItm);
+            player.setNewItemCraft(craftItm);
             currChamber.removeItem(itemIndex);
         }
     }
