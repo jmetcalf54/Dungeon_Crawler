@@ -3,6 +3,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Stack;
 
 /*
   Assignment 2
@@ -20,6 +21,7 @@ public class Dungeon {
     private final Chamber initChamber;
     private final Chamber finalChamber;
     private Chamber currChamber;
+    private Stack<Chamber> chamberHistory = new Stack<>();
 
     /**
      * Constructs Dungeon object with provided player,
@@ -116,13 +118,14 @@ public class Dungeon {
         System.out.println("Avaiable doors to go to: ");
 
         if(currChamber != initChamber) {
-            System.out.println("Previous Chamber door: 0");
+            System.out.println("Previous Chamber door: -1");
             for(int i = 0; i < availableDoors.size(); i++){
                 if (availableDoors.get(i).getMonster() == null) {
                     availableIndices.add(i);
                     System.out.println("Door: " + (i+1));
                 }
             }
+            System.out.println("To go back, type '-1'");
         }else {
             for (int i = 0; i < availableDoors.size(); i++) {
                 if (availableDoors.get(i).getMonster() == null) {
@@ -142,6 +145,17 @@ public class Dungeon {
                 return;
             }
 
+            if (input.equals("-1")) {
+                if (!chamberHistory.isEmpty()) {
+                    Chamber previousChamber = chamberHistory.pop();
+                    setCurrentChamber(previousChamber);
+                    System.out.println("You have returned to the previous chamber.");
+                } else {
+                    System.out.println("No previous chamber to return to.");
+                }
+                return;
+            }
+
             int command;
             try {
                 command = Integer.parseInt(input.trim());
@@ -155,7 +169,10 @@ public class Dungeon {
                 return;
             }
 
+            chamberHistory.push(current);
+
             setCurrentChamber(availableDoors.get(command).getToDoor());
+
         } catch (IOException e) {
             System.out.println(new PrintError(this, e));
         }

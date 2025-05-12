@@ -23,6 +23,7 @@ public class TextUI {
     private void print(Dungeon d){
         Chamber r = d.getCurrentChamber();
         StringBuilder s = new StringBuilder();
+        System.out.println("\n\n");
         s.append("You are in a chamber with " + r.getDoors().size()
                 + " doors\n");
         s.append("There are " + r.getItems().size() +
