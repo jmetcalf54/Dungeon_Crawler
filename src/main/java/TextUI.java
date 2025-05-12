@@ -23,10 +23,10 @@ public class TextUI {
     private void print(Dungeon d){
         Chamber r = d.getCurrentChamber();
         StringBuilder s = new StringBuilder();
-        s.append("You are in a chamber with" + r.getDoors().size()
-                + "doors\n");
+        s.append("You are in a chamber with " + r.getDoors().size()
+                + " doors\n");
         s.append("There are " + r.getItems().size() +
-                "items in the chamber\n");
+                " items in the chamber\n");
 
         List<Door> doors = r.getDoors();
         for (int i = 0; i < doors.size(); i++) {

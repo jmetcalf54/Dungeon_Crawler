@@ -36,7 +36,8 @@ public class Pick extends Action {
      */
     @Override
     public String toString(){
-        return "Pick up item " + itemIndex;
+        return "Pick up item " + dungeon.getCurrentChamber()
+                .getItems().get(itemIndex).getNameOfItem();
     }
 
 }
