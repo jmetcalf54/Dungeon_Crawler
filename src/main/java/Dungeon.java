@@ -1,3 +1,6 @@
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -49,7 +52,7 @@ public class Dungeon {
      * Sets the current chamber
      * that the player is in
      *
-     * @return changes the current chamber
+     * @param currChamber the new current chamber
      */
     public void setCurrentChamber(Chamber currChamber){
         this.currChamber = currChamber;
@@ -113,11 +116,26 @@ public class Dungeon {
         Chamber current = getCurrentChamber();
         List<Door> availableDoors = current.getDoors();
 
+        List<Integer> availableIndices = new ArrayList<>();
         System.out.println("Avaiable doors to go to: ");
+
         for(int i = 0; i < availableDoors.size(); i++){
             if (availableDoors.get(i).getMonster() == null) {
+                availableIndices.add(i);
                 System.out.println("Door " + i);
             }
+        }
+        BufferedReader reader = new BufferedReader(
+                new InputStreamReader(System.in));
+        try{
+            int command = Integer.parseInt(reader.readLine());
+            if (!availableIndices.contains(command)) {
+                System.out.println("That door is not available (possibly guarded).");
+                return;
+            }
+            setCurrentChamber(availableDoors.get(command).getToDoor());
+        }catch (IOException e){
+            System.out.println(new PrintError(this, e));
         }
     }
 
@@ -156,10 +174,7 @@ public class Dungeon {
      * @return if the game is finished
      */
     public boolean isFinished(){
-        if (this.getCurrentChamber() == finalChamber){
-            return true;
-        }
-        return false;
+        return getCurrentChamber() == finalChamber;
     }
 
 
