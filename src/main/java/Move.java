@@ -37,7 +37,7 @@ public class Move extends Action {
      */
     @Override
     public String toString(){
-        return "Move through door" + doorIndex;
+        return "Move through door";
     };
 
 }

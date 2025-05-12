@@ -27,6 +27,7 @@ public class TextUI {
                 + "doors\n");
         s.append("There are " + r.getItems().size() +
                 "items in the chamber\n");
+
         List<Door> doors = r.getDoors();
         for (int i = 0; i < doors.size(); i++) {
             Door door = doors.get(i);

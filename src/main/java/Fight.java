@@ -35,7 +35,7 @@ public class Fight extends Action {
      */
     @Override
     public String toString(){
-        return "Fighting monster at door " + doorIndex;
+        return "Fighting " + dungeon.getCurrentChamber().getDoors().get(doorIndex).getMonster().getName() + " at door " + doorIndex;
     };
 
 }
