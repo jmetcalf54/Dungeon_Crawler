@@ -9,10 +9,6 @@
  */
 
 class Bow extends Item {
-    private String nameOfItem;
-    private int strength;
-    private int craft;
-
     /**
      * Constructs bow object with preset stats.
      */

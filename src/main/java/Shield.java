@@ -9,10 +9,6 @@
  */
 
 class Shield extends Item {
-    private String nameOfItem;
-    private int strength;
-    private int craft;
-
     /**
      * Constructs shield object with preset stats.
      */

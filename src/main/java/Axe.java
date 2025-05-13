@@ -9,10 +9,6 @@
  */
 
 class Axe extends Item {
-    private String nameOfItem;
-    private int strength;
-    private int craft;
-
     /**
      * Constructs Axe object with preset stats.
      */
