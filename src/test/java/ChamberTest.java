@@ -3,6 +3,12 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Assignment 2
+ * Written by: Joseph Metcalf 2103896
+ * For SE350 601 - Spring 2025
+ */
+
 public class ChamberTest {
     private Chamber emptyChamber;
     private Chamber emptyChamber2;
